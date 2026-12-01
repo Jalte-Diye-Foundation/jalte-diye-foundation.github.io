@@ -35,6 +35,28 @@ We maintain this website to:
 - `css/style.css`: Shared website styles.
 - `js/script.js`, `js/certificates.js`: Frontend behavior.
 - `images/`: Media assets.
+- `videos/convergence-2026/`: Convergence introduction and future video series assets.
+
+## Convergence Video Series
+
+The introduction is featured on `convergence-2026.html`. As each of the ten
+short videos becomes available, add its file to `videos/convergence-2026/` and
+add a card inside `.convergence-series-grid` on that page. Remove the
+coming-soon card once the first video is published, and update the series
+introduction as videos are released. For example:
+
+```html
+<article class="convergence-series-card">
+    <video controls preload="metadata" playsinline aria-label="Video title">
+        <source src="videos/convergence-2026/video-filename.mp4" type="video/mp4">
+        Your browser does not support video playback. <a href="videos/convergence-2026/video-filename.mp4">Download the video</a>.
+    </video>
+    <h4>Video title</h4>
+</article>
+```
+
+Replace the example title and filename with the actual video's details. Add a
+captions track when captions are available.
 
 ## Run Locally
 
