@@ -39,11 +39,11 @@ We maintain this website to:
 
 ## Convergence Video Series
 
-The introduction is featured on `convergence-2026.html`. As each of the ten
-short videos becomes available, add its file to `videos/convergence-2026/` and
-add a card inside `.convergence-series-grid` on that page. Remove the
-coming-soon card once the first video is published, and update the series
-introduction as videos are released. For example:
+The Convergence introduction and horizontally scrollable Startup Engineering
+video series are featured on `convergence-2026.html`. Add each new video file
+to `videos/convergence-2026/` and add a card inside `.convergence-series-grid`
+on that page, after the existing cards. Keep the coming-soon card at the end
+until there are no more videos planned. For example:
 
 ```html
 <article class="convergence-series-card">
