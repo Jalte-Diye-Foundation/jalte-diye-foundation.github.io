@@ -72,6 +72,39 @@
 .financial-table th {
 	font-weight: 600;
 }
+/* Fit the table within the viewport: no horizontal scroll, long text wraps */
+.financial-table-wrapper {
+	overflow-x: visible;
+}
+.financial-table-wrapper .financial-table {
+	width: 100%;
+	table-layout: auto;
+}
+.financial-table-wrapper .financial-table th,
+.financial-table-wrapper .financial-table td {
+	min-width: 0;
+	max-width: none;
+	white-space: normal;
+	word-break: break-word;
+	padding: 6px 8px;
+	font-size: 14px;
+}
+.financial-table-wrapper .financial-table td:nth-child(n+3),
+.financial-table-wrapper .financial-table th:nth-child(n+3) {
+	white-space: nowrap;
+	text-align: right;
+}
+@media (max-width: 600px) {
+	.financial-table-wrapper .financial-table th,
+	.financial-table-wrapper .financial-table td {
+		font-size: 12px;
+		padding: 5px 4px;
+	}
+	.financial-table-wrapper .financial-table td:first-child,
+	.financial-table-wrapper .financial-table th:first-child {
+		white-space: nowrap;
+	}
+}
 /* Center financial statement content with margin */
 .financials-center {
 	max-width: 700px;
@@ -1677,6 +1710,18 @@ li {
 	border-radius: 8px;
 	background: #172620;
 	object-fit: cover;
+}
+
+.convergence-series-card video:fullscreen {
+	aspect-ratio: auto;
+	object-fit: contain;
+	background: #000;
+}
+
+.convergence-series-card video:-webkit-full-screen {
+	aspect-ratio: auto;
+	object-fit: contain;
+	background: #000;
 }
 
 .convergence-video-play:not([hidden]) {

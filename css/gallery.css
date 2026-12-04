@@ -94,7 +94,19 @@ html[data-theme="dark"] .gallery-item:hover img {
 }
 
 .lightbox-overlay {
-    touch-action: pan-y;
+    touch-action: none;
+    overflow: hidden;
+}
+
+.lightbox-inner img {
+    -webkit-user-drag: none;
+    user-select: none;
+    cursor: zoom-in;
+    will-change: transform;
+}
+
+.lightbox-overlay.zoomed .lightbox-inner img {
+    cursor: grab;
 }
 
 .lightbox-inner img {
