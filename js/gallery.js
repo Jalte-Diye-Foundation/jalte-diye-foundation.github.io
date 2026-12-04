@@ -186,6 +186,21 @@ lightboxNextBtn.addEventListener("click", showNext);
 lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
 });
+let touchStartX = 0;
+let touchStartY = 0;
+lightbox.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) { touchStartX = null; return; }
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+}, { passive: true });
+lightbox.addEventListener("touchend", (e) => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) showNext(); else showPrev();
+}, { passive: true });
 document.addEventListener("keydown", (e) => {
     if (!lightbox.classList.contains("active")) return;
     if (e.key === "Escape") closeLightbox();

@@ -69,11 +69,7 @@
 
   if (zoom !== ZDEFAULT) root.style.zoom = String(zoom / 100);
 
-  var initial =
-    stored() ||
-    (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light");
+  var initial = stored() || "light";
   root.setAttribute("data-theme", initial);
 
   var style = document.createElement("style");
@@ -81,15 +77,15 @@
     // Dark mode inverts the whole page, then re-inverts media so it looks natural.
     'html[data-theme="dark"]{background:#fff;filter:invert(1) hue-rotate(180deg)}' +
     'html[data-theme="dark"] img,html[data-theme="dark"] video,html[data-theme="dark"] canvas,html[data-theme="dark"] iframe,html[data-theme="dark"] .theme-toggle{filter:invert(1) hue-rotate(180deg)}' +
-    'html[data-theme="dark"] .contact-map iframe,html[data-theme="dark"] .pdf-container canvas,html[data-theme="dark"] .fundraising-document-viewport canvas,html[data-theme="dark"] #deck-canvas{filter:none}' +
-    'html[data-theme="dark"] #deck:fullscreen #deck-canvas{filter:invert(1) hue-rotate(180deg)}' +
-    'html[data-theme="dark"] #deck:-webkit-full-screen #deck-canvas{filter:invert(1) hue-rotate(180deg)}' +
-    'html[data-theme="dark"] .pdf-container[data-pdf-light="true"] canvas,html[data-theme="dark"] .fundraising-document-viewport[data-pdf-light="true"] canvas,html[data-theme="dark"] #deck[data-pdf-light="true"] #deck-canvas{filter:invert(1) hue-rotate(180deg)}' +
-    'html[data-theme="dark"] #deck[data-pdf-light="true"]:fullscreen #deck-canvas{filter:none}' +
-    'html[data-theme="dark"] #deck[data-pdf-light="true"]:-webkit-full-screen #deck-canvas{filter:none}' +
+    'html[data-theme="dark"] .contact-map iframe{filter:none}' +
+    'html[data-theme="dark"] [data-pdf-url][data-pdf-light="false"] canvas{filter:none}' +
+    'html:not([data-theme="dark"]) [data-pdf-url][data-pdf-light="false"] canvas{filter:invert(1) hue-rotate(180deg)}' +
+    'html[data-theme="dark"] #deck:not([data-pdf-light="false"]):fullscreen #deck-canvas{filter:none}' +
+    'html[data-theme="dark"] #deck:not([data-pdf-light="false"]):-webkit-full-screen #deck-canvas{filter:none}' +
+    'html[data-theme="dark"] #deck[data-pdf-light="false"]:fullscreen #deck-canvas{filter:invert(1) hue-rotate(180deg)}' +
+    'html[data-theme="dark"] #deck[data-pdf-light="false"]:-webkit-full-screen #deck-canvas{filter:invert(1) hue-rotate(180deg)}' +
     '.pdf-theme-toggle{margin:8px 0;padding:6px 12px;border:1px solid #888;border-radius:6px;background:#fff;color:#222;font:600 14px/1.4 sans-serif;cursor:pointer}' +
     '.pdf-theme-toggle[aria-pressed="true"]{border-color:#1d684c;box-shadow:0 0 0 1px #1d684c}' +
-    'html:not([data-theme="dark"]) .pdf-theme-toggle{display:none}' +
     ".theme-toggle{grid-column:2;grid-row:4;justify-self:start;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%;margin:12px 0 0}" +
     ".theme-toggle button{width:18px;height:18px;padding:0;border-radius:50%;border:2px solid #888;cursor:pointer;opacity:.7}" +
     ".theme-toggle button:hover,.theme-toggle button[aria-pressed=true]{opacity:1}" +
@@ -112,13 +108,15 @@
     var button = document.createElement("button");
     button.type = "button";
     button.className = "pdf-theme-toggle";
-    button.textContent = "Read the PDF in light theme";
+    viewer.dataset.pdfLight = "true";
+    button.textContent = "Dark PDF theme";
     button.setAttribute("aria-pressed", "false");
     if (viewer.id) button.setAttribute("aria-controls", viewer.id);
     button.addEventListener("click", function () {
-      var light = viewer.dataset.pdfLight !== "true";
-      viewer.dataset.pdfLight = String(light);
-      button.setAttribute("aria-pressed", String(light));
+      var dark = viewer.dataset.pdfLight === "true";
+      viewer.dataset.pdfLight = String(!dark);
+      button.textContent = dark ? "Light PDF theme" : "Dark PDF theme";
+      button.setAttribute("aria-pressed", String(dark));
     });
 
     if (viewer.id === "deck") {

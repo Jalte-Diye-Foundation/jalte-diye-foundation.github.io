@@ -1540,7 +1540,7 @@ li {
 
 .convergence-series-grid {
 	display: flex;
-	width: min(100%, 340px);
+	width: 100%;
 	gap: 16px;
 	overflow-x: auto;
 	padding: 4px 2px 16px;
@@ -1558,7 +1558,7 @@ li {
 
 .convergence-series-controls,
 .convergence-series-dots {
-	width: min(100%, 340px);
+	width: 100%;
 }
 
 .convergence-series-controls {
